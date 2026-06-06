@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: aiyaya-shop
+    env: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: DATA_DIR
+        value: /data
+    disks:
+      - name: aiyaya-data
+        mountPath: /data
+        sizeGB: 1

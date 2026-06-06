@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Noto+Sans+Khmer&display=swap" rel="stylesheet">
+	<title>Aiyaya Admin — Manage Products</title>
+	<style>
+		:root { --accent: #ff5000; --muted: #666; --bg: #f5f5f5; }
+		* { margin: 0; padding: 0; box-sizing: border-box; }
+		html, body { font-family: 'Inter', 'Noto Sans Khmer', sans-serif; background: var(--bg); color: #222; height: 100%; }
+
+		/* Login Screen */
+		.login-container {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			height: 100vh;
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+		}
+		.login-box {
+			background: white;
+			padding: 40px;
+			border-radius: 12px;
+			box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+			width: 100%;
+			max-width: 400px;
+		}
+		.login-box h1 {
+			font-size: 28px;
+			margin-bottom: 12px;
+			color: var(--accent);
+		}
+		.login-box p {
+			font-size: 14px;
+			color: var(--muted);
+			margin-bottom: 24px;
+		}
+		.form-group {
+			margin-bottom: 16px;
+		}
+		.form-group label {
+			display: block;
+			font-size: 14px;
+			font-weight: 600;
+			margin-bottom: 6px;
+		}
+		.form-group input {
+			width: 100%;
+			padding: 10px 12px;
+			border: 1px solid #e6e6e6;
+			border-radius: 6px;
+			font-size: 14px;
+		}
+		.form-group input:focus {
+			outline: none;
+			border-color: var(--accent);
+			box-shadow: 0 0 0 3px rgba(255, 80, 0, 0.1);
+		}
+		.login-btn {
+			width: 100%;
+			background: var(--accent);
+			color: white;
+			border: 0;
+			padding: 12px;
+			border-radius: 6px;
+			font-size: 16px;
+			font-weight: 600;
+			cursor: pointer;
+			transition: background 0.2s;
+		}
+		.login-btn:hover { background: #e64a00; }
+		.error {
+			background: #fee;
+			color: #c33;
+			padding: 12px;
+			border-radius: 6px;
+			margin-bottom: 16px;
+			font-size: 14px;
+			display: none;
+		}
+		.error.show { display: block; }
+
+		/* Admin Dashboard */
+		.dashboard {
+			display: none;
+		}
+		.admin-header {
+			background: white;
+			border-bottom: 1px solid #eee;
+			padding: 16px;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+		}
+		.admin-header h1 {
+			font-size: 24px;
+			color: var(--accent);
+		}
+		.logout-btn {
+			background: #ff6b6b;
+			color: white;
+			border: 0;
+			padding: 8px 16px;
+			border-radius: 6px;
+			cursor: pointer;
+			font-size: 14px;
+		}
+		.admin-container {
+			max-width: 1200px;
+			margin: 0 auto;
+			padding: 24px 16px;
+		}
+		.section {
+			background: white;
+			padding: 24px;
+			border-radius: 8px;
+			margin-bottom: 24px;
+			box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+		}
+		.section h2 {
+			font-size: 20px;
+			margin-bottom: 16px;
+			padding-bottom: 12px;
+			border-bottom: 2px solid var(--accent);
+		}
+		.form-row {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 16px;
+			margin-bottom: 16px;
+		}
+		.form-row.full {
+			grid-template-columns: 1fr;
+		}
+		.form-group textarea {
+			width: 100%;
+			padding: 10px 12px;
+			border: 1px solid #e6e6e6;
+			border-radius: 6px;
+			font-size: 14px;
+			font-family: inherit;
+			min-height: 80px;
+			resize: vertical;
+		}
+		.form-group textarea:focus {
+			outline: none;
+			border-color: var(--accent);
+			box-shadow: 0 0 0 3px rgba(255, 80, 0, 0.1);
+		}
+		.submit-btn {
+			background: var(--accent);
+			color: white;
+			border: 0;
+			padding: 12px 24px;
+			border-radius: 6px;
+			font-size: 16px;
+			font-weight: 600;
+			cursor: pointer;
+			transition: background 0.2s;
+		}
+		.submit-btn:hover { background: #e64a00; }
+		.products-list {
+			display: grid;
+			gap: 16px;
+		}
+		.product-item {
+			border: 1px solid #e6e6e6;
+			border-radius: 8px;
+			padding: 16px;
+			display: flex;
+			gap: 16px;
+			align-items: flex-start;
+		}
+		.product-img {
+			width: 120px;
+			height: 120px;
+			object-fit: cover;
+			border-radius: 6px;
+			background: var(--bg);
+		}
+		.product-info {
+			flex: 1;
+		}
+		.product-info h3 {
+			font-size: 16px;
+			margin-bottom: 6px;
+		}
+		.product-info p {
+			font-size: 14px;
+			color: var(--muted);
+			margin-bottom: 6px;
+		}
+		.product-price {
+			font-size: 18px;
+			font-weight: 700;
+			color: var(--accent);
+			margin-bottom: 12px;
+		}
+		.delete-btn {
+			background: #ff6b6b;
+			color: white;
+			border: 0;
+			padding: 6px 12px;
+			border-radius: 4px;
+			font-size: 12px;
+			cursor: pointer;
+		}
+		.delete-btn:hover { background: #ff5252; }
+		.message {
+			padding: 12px 16px;
+			border-radius: 6px;
+			margin-bottom: 16px;
+			display: none;
+		}
+		.message.success {
+			background: #d4edda;
+			color: #155724;
+			display: block;
+		}
+		.message.error {
+			background: #f8d7da;
+			color: #721c24;
+			display: block;
+		}
+
+		@media (max-width: 768px) {
+			.form-row { grid-template-columns: 1fr; }
+			.product-item { flex-direction: column; }
+			.product-img { width: 100%; height: auto; }
+		}
+	</style>
+</head>
+<body>
+	<!-- Login Screen -->
+	<div class="login-container" id="loginScreen">
+		<div class="login-box">
+			<h1 data-i18n="admin.title">Aiyaya Admin</h1>
+			<p data-i18n="admin.subtitle">Manage your products</p>
+			<div class="error" id="loginError"></div>
+			<form onsubmit="handleLogin(event)">
+				<div class="form-group">
+					<label data-i18n="admin.key_label">Admin Key</label>
+					<input type="password" id="adminKey" placeholder="Enter admin key" required>
+				</div>
+				<button type="submit" class="login-btn" data-i18n="admin.login_btn">Login</button>
+			</form>
+		</div>
+	</div>
+
+	<!-- Dashboard -->
+	<div class="dashboard" id="dashboard">
+		<div class="admin-header">
+			<h1>Aiyaya Admin Dashboard</h1>
+			<button class="logout-btn" onclick="handleLogout()" data-i18n="admin.logout">Logout</button>
+		</div>
+
+		<div class="admin-container">
+			<!-- Add Product Section -->
+			<div class="section">
+				<h2 data-i18n="admin.add_product">Add New Product</h2>
+				<div class="message" id="addMessage"></div>
+				<form onsubmit="handleAddProduct(event)" id="productForm">
+					<div class="form-row">
+						<div class="form-group">
+							<label data-i18n="admin.title_label">Title *</label>
+							<input type="text" id="productTitle" placeholder="e.g. Wireless Headphones" required>
+						</div>
+						<div class="form-group">
+							<label data-i18n="admin.price_label">Price *</label>
+							<input type="number" id="productPrice" placeholder="e.g. 39.99" step="0.01" required>
+						</div>
+					</div>
+
+					<div class="form-row">
+						<div class="form-group">
+							<label data-i18n="admin.category_label">Category</label>
+							<input type="text" id="productCategory" placeholder="e.g. Electronics">
+						</div>
+						<div class="form-group">
+							<label data-i18n="admin.image_label">Product Image</label>
+							<input type="file" id="productImage" accept="image/*">
+						</div>
+					</div>
+
+					<div class="form-row full">
+						<div class="form-group">
+							<label data-i18n="admin.description_label">Description</label>
+							<textarea id="productDescription" placeholder="Describe your product..."></textarea>
+						</div>
+					</div>
+
+					<button type="submit" class="submit-btn" data-i18n="admin.add_btn">Add Product</button>
+				</form>
+			</div>
+
+			<!-- Products List Section -->
+			<div class="section">
+				<h2 data-i18n="admin.products_list">Products List</h2>
+				<div id="productsList" class="products-list">
+					<p data-i18n="admin.no_products">No products yet.</p>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<script>
+		const ADMIN_KEY = 'ADMINaiyaya888';
+		const API_URL = window.location.protocol === 'file:' ? 'http://localhost:3000/api' : `${window.location.origin}/api`;
+
+		// i18n translations
+		const translations = {
+			en: {
+				'admin.title': 'Aiyaya Admin',
+				'admin.subtitle': 'Manage your products',
+				'admin.key_label': 'Admin Key',
+				'admin.login_btn': 'Login',
+				'admin.logout': 'Logout',
+				'admin.add_product': 'Add New Product',
+				'admin.title_label': 'Title *',
+				'admin.price_label': 'Price *',
+				'admin.category_label': 'Category',
+				'admin.image_label': 'Product Image',
+				'admin.description_label': 'Description',
+				'admin.add_btn': 'Add Product',
+				'admin.products_list': 'Products List',
+				'admin.no_products': 'No products yet.'
+			},
+			km: {
+				'admin.title': 'អ្នកគ្រប់គ្រង Aiyaya',
+				'admin.subtitle': 'គ្រប់គ្រងផលិតផលរបស់អ្នក',
+				'admin.key_label': 'សោលុប្ផ្ដើម',
+				'admin.login_btn': 'ចូល',
+				'admin.logout': 'ចេញ',
+				'admin.add_product': 'បន្ថែមផលិតផលថ្មី',
+				'admin.title_label': 'ឈ្មោះ *',
+				'admin.price_label': 'តម្លៃ *',
+				'admin.category_label': 'ប្រភេទ',
+				'admin.image_label': 'រូបភាពផលិតផល',
+				'admin.description_label': 'ការពិពណ៌នា',
+				'admin.add_btn': 'បន្ថែម',
+				'admin.products_list': 'បញ្ជីផលិតផល',
+				'admin.no_products': 'មិនមាននូវផលិតផល។'
+			}
+		};
+
+		let currentLang = 'en';
+
+		function applyLang(lang) {
+			currentLang = lang;
+			document.documentElement.lang = (lang === 'km') ? 'km' : 'en';
+			document.querySelectorAll('[data-i18n]').forEach(el => {
+				const key = el.getAttribute('data-i18n');
+				if (translations[lang] && translations[lang][key]) {
+					el.textContent = translations[lang][key];
+				}
+			});
+		}
+
+		function handleLogin(event) {
+			event.preventDefault();
+			const key = document.getElementById('adminKey').value;
+			if (key === ADMIN_KEY) {
+				document.getElementById('loginScreen').style.display = 'none';
+				document.getElementById('dashboard').style.display = 'block';
+				applyLang(currentLang);
+				loadProducts();
+			} else {
+				const err = document.getElementById('loginError');
+				err.classList.add('show');
+				err.textContent = currentLang === 'km' ? 'សោលុប្ផ្ដើមមិនត្រឹមត្រូវ' : 'Invalid admin key';
+				document.getElementById('adminKey').value = '';
+			}
+		}
+
+		function handleLogout() {
+			document.getElementById('dashboard').style.display = 'none';
+			document.getElementById('loginScreen').style.display = 'flex';
+			document.getElementById('adminKey').value = '';
+			document.getElementById('loginError').classList.remove('show');
+		}
+
+		async function handleAddProduct(event) {
+			event.preventDefault();
+			const title = document.getElementById('productTitle').value;
+			const price = document.getElementById('productPrice').value;
+			const category = document.getElementById('productCategory').value;
+			const description = document.getElementById('productDescription').value;
+			const imageFile = document.getElementById('productImage').files[0];
+
+			const formData = new FormData();
+			formData.append('title', title);
+			formData.append('price', price);
+			formData.append('category', category);
+			formData.append('description', description);
+			if (imageFile) formData.append('image', imageFile);
+
+			try {
+				const response = await fetch(API_URL + '/products', {
+					method: 'POST',
+					body: formData
+				});
+				if (response.ok) {
+					const msg = document.getElementById('addMessage');
+					msg.classList.remove('error');
+					msg.classList.add('success');
+					msg.textContent = currentLang === 'km' ? 'បានបន្ថែមផលិតផលដោយសម្រេច' : 'Product added successfully!';
+					msg.style.display = 'block';
+					document.getElementById('productForm').reset();
+					setTimeout(() => msg.style.display = 'none', 3000);
+					loadProducts();
+				} else {
+					throw new Error('Failed to add product');
+				}
+			} catch (err) {
+				const msg = document.getElementById('addMessage');
+				msg.classList.remove('success');
+				msg.classList.add('error');
+				msg.textContent = currentLang === 'km' ? 'កំហុសក្នុងការបន្ថែមផលិតផល' : 'Error adding product';
+				msg.style.display = 'block';
+			}
+		}
+
+		async function loadProducts() {
+			try {
+				const response = await fetch(API_URL + '/products');
+				const products = await response.json();
+				const list = document.getElementById('productsList');
+				if (products.length === 0) {
+					list.innerHTML = `<p data-i18n="admin.no_products">${currentLang === 'km' ? 'មិនមាននូវផលិតផល។' : 'No products yet.'}</p>`;
+				} else {
+					list.innerHTML = products.map(p => `
+						<div class="product-item">
+							${p.image ? `<img src="${API_URL.replace('/api', '')}${p.image}" alt="${p.title}" class="product-img">` : '<div class="product-img" style="background:#eee"></div>'}
+							<div class="product-info">
+								<h3>${p.title}</h3>
+								<p>${p.description}</p>
+								<div class="product-price">$${p.price}</div>
+								<p style="font-size:12px">${p.category}</p>
+								<button class="delete-btn" onclick="deleteProduct('${p.id}')">${currentLang === 'km' ? 'លុប' : 'Delete'}</button>
+							</div>
+						</div>
+					`).join('');
+				}
+			} catch (err) {
+				console.error('Error loading products:', err);
+			}
+		}
+
+		async function deleteProduct(id) {
+			if (!confirm(currentLang === 'km' ? 'ឆ្លើយតប? ' : 'Are you sure?')) return;
+			try {
+				// Note: delete endpoint not yet implemented in backend
+				alert(currentLang === 'km' ? 'មុខងារលុបមិនទាន់បាន' : 'Delete not yet implemented');
+			} catch (err) {
+				console.error('Error deleting product:', err);
+			}
+		}
+
+		// Init
+		applyLang('en');
+	</script>
+</body>
+</html>

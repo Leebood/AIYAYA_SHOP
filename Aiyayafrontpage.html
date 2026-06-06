@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Noto+Sans+Khmer&display=swap" rel="stylesheet">
+	<title>Aiyaya Shop — Home</title>
+	<style>
+		:root{--accent:#ff5000;--muted:#666;--card:#fff;--bg:#f5f5f5}
+		html,body{height:100%;margin:0;font-family:'Inter','Noto Sans Khmer',Arial,Helvetica,sans-serif;background:var(--bg);color:#222}
+		/* page background image */
+		body{background-image:url('sss.jpg');background-size:cover;background-position:center;background-repeat:no-repeat}
+		.topbar{background:white;box-shadow:0 1px 0 rgba(0,0,0,0.06)}
+		.container{max-width:1200px;margin:0 auto;padding:0 16px}
+		.header{display:flex;align-items:center;gap:16px;padding:12px 0}
+		.logo{font-weight:800;color:var(--accent);font-size:22px}
+		.search{flex:1;display:flex}
+		.search input{flex:1;padding:10px 12px;border:1px solid #e6e6e6;border-right:0;border-radius:4px 0 0 4px}
+		.search button{background:var(--accent);color:#fff;border:0;padding:10px 16px;border-radius:0 4px 4px 0;cursor:pointer}
+		.nav{display:flex;gap:14px;align-items:center;font-size:14px;color:var(--muted)}
+		.lang-switch button{background:transparent;border:1px solid #e6e6e6;padding:6px 8px;border-radius:4px;cursor:pointer;margin-left:6px}
+		.lang-switch button.active{border-color:var(--accent);color:var(--accent)}
+
+		/* hero carousel */
+		.hero{margin-top:12px}
+		.carousel{position:relative;overflow:hidden;border-radius:6px}
+		.slides{display:flex;transition:transform 0.5s ease}
+		.slide{min-width:100%;height:320px;background-size:cover;background-position:center}
+		.carousel .dots{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;display:flex;gap:8px}
+		.carousel .dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.6);cursor:pointer}
+
+		/* categories */
+		.categories{display:flex;gap:12px;margin:18px 0}
+		.category{flex:1;background:white;padding:12px;border-radius:8px;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 1px 4px rgba(0,0,0,0.04)}
+		.category img{width:56px;height:56px;object-fit:cover}
+		.category span{font-size:13px}
+		main.container{position:relative}
+		.category-sidebar{position:absolute;left:calc(100% + 24px);top:360px;width:260px;background:rgba(255,255,255,0.94);border-radius:8px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,0.12);backdrop-filter:blur(4px)}
+		.category-sidebar h2{font-size:18px;margin:0 0 12px;color:#111}
+		.category-list{display:flex;flex-direction:column;gap:10px}
+		.category-link{display:flex;align-items:center;gap:10px;border:1px solid #f0f0f0;background:#fff;border-radius:8px;padding:12px;color:#222;text-decoration:none;font-size:14px;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+		.category-link:hover{border-color:var(--accent);color:var(--accent)}
+		.category-icon{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:#fff2eb;color:var(--accent);font-weight:800;flex:0 0 34px}
+
+		/* product grid */
+		.section-title{font-size:18px;margin:8px 0;color:#111}
+		.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+		.card{background:var(--card);padding:12px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,0.04);display:flex;flex-direction:column}
+		.card img{width:100%;height:160px;object-fit:cover;border-radius:6px}
+		.card .title{font-size:14px;margin:8px 0;color:#111;flex:1}
+		.card .price{color:var(--accent);font-weight:700}
+		.card .meta{font-size:12px;color:var(--muted);margin-top:6px}
+
+		/* deals */
+		.deals{display:flex;gap:12px;margin:14px 0}
+		.deal{flex:1;background:linear-gradient(90deg,#fff7f0,#fff);padding:16px;border-radius:8px;display:flex;align-items:center;gap:12px}
+
+		footer{margin-top:28px;padding:24px 0;background:#fff;border-top:1px solid #eee}
+
+		@media(max-width:640px){
+			.header{flex-direction:column;align-items:flex-start}
+			.slides .slide{height:180px}
+			.categories{overflow:auto}
+			.category{flex:0 0 100px}
+		}
+		@media(max-width:1500px){
+			.category-sidebar{position:static;width:auto;margin:18px 0}
+			.category-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+		}
+		@media(max-width:640px){
+			.category-list{grid-template-columns:1fr}
+		}
+	</style>
+</head>
+<body>
+	<div class="topbar">
+		<div class="container header">
+			<div class="logo" data-i18n="brand">Aiyaya Shop</div>
+			<div class="search">
+				<input id="search-input" data-i18n="search.placeholder" data-i18n-attr="placeholder" type="search" placeholder="Search for products, brands, categories..." aria-label="Search" />
+				<button id="search-button" data-i18n="search.button">Search</button>
+			</div>
+			<div class="nav">
+				<div data-i18n="nav.signin">Sign In</div>
+				<div data-i18n="nav.cart">Cart</div>
+				<div data-i18n="nav.orders">Orders</div>			<a href="admin.html" style="color:var(--accent);text-decoration:none;font-weight:600;font-size:14px;">Admin</a>				<div class="lang-switch" aria-label="Language switch">
+					<button data-lang="en" class="active">EN</button>
+					<button data-lang="km">ខ្មែរ</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<main class="container">
+		<section class="hero">
+			<div class="carousel" id="carousel">
+				<div class="slides">
+					<div class="slide" style="background-image:url('sss.jpg')"></div>
+					<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=1400&q=60')"></div>
+					<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1400&q=60')"></div>
+				</div>
+				<div class="dots" id="dots"></div>
+			</div>
+		</section>
+
+		<section class="categories" aria-label="Top categories">
+			<div class="category"><img src="https://via.placeholder.com/56" alt="clothes"><span data-i18n="cat.clothing">Clothing</span></div>
+			<div class="category"><img src="https://via.placeholder.com/56" alt="electronics"><span data-i18n="cat.electronics">Electronics</span></div>
+			<div class="category"><img src="https://via.placeholder.com/56" alt="home"><span data-i18n="cat.home">Home</span></div>
+			<div class="category"><img src="https://via.placeholder.com/56" alt="beauty"><span data-i18n="cat.beauty">Beauty</span></div>
+			<div class="category"><img src="https://via.placeholder.com/56" alt="toys"><span data-i18n="cat.toys">Toys</span></div>
+		</section>
+
+		<aside class="category-sidebar" aria-label="Shop categories">
+			<h2 data-i18n="sidebar.category.title">Category</h2>
+			<div class="category-list">
+				<a class="category-link" href="#"><span class="category-icon">T</span><span data-i18n="sidebar.category.trending">Trending Product</span></a>
+				<a class="category-link" href="#"><span class="category-icon">C</span><span data-i18n="sidebar.category.clothing">Clothing &amp; accessary</span></a>
+				<a class="category-link" href="#"><span class="category-icon">M</span><span data-i18n="sidebar.category.makeup">Make Up</span></a>
+				<a class="category-link" href="#"><span class="category-icon">B</span><span data-i18n="sidebar.category.toys">Toys &amp; Blindbox</span></a>
+			</div>
+		</aside>
+
+		<section>
+			<h2 class="section-title" data-i18n="flash.title">Flash Deals</h2>
+			<div class="deals">
+				<div class="deal"><img src="https://via.placeholder.com/120x80" alt="deal"><div><strong data-i18n="deal.1.title">50% Off</strong><div class="meta" data-i18n="deal.1.meta">Limited time</div></div></div>
+				<div class="deal"><img src="https://via.placeholder.com/120x80" alt="deal"><div><strong data-i18n="deal.2.title">Buy 1 Get 1</strong><div class="meta" data-i18n="deal.2.meta">Selected items</div></div></div>
+			</div>
+		</section>
+
+		<section>
+			<h2 class="section-title" data-i18n="section.recommend">Recommended for you</h2>
+			<div class="grid" id="recommended-grid">
+				<div class="card">
+					<img src="https://via.placeholder.com/400x300" alt="product 1">
+					<div class="title" data-i18n="product.1.title">Wireless Headphones - Comfortable fit</div>
+					<div class="price">$39.99</div>
+					<div class="meta" data-i18n="product.1.meta">Free shipping · 1.2k sold</div>
+				</div>
+
+				<div class="card">
+					<img src="https://via.placeholder.com/400x300" alt="product 2">
+					<div class="title" data-i18n="product.2.title">Classic Summer Dress</div>
+					<div class="price">$24.99</div>
+					<div class="meta" data-i18n="product.2.meta">Top seller · Sizes S-XL</div>
+				</div>
+
+				<div class="card">
+					<img src="https://via.placeholder.com/400x300" alt="product 3">
+					<div class="title" data-i18n="product.3.title">Smart Watch Series 3</div>
+					<div class="price">$89.00</div>
+					<div class="meta" data-i18n="product.3.meta">Heart rate monitor</div>
+				</div>
+
+				<div class="card">
+					<img src="https://via.placeholder.com/400x300" alt="product 4">
+					<div class="title" data-i18n="product.4.title">Portable Blender</div>
+					<div class="price">$18.50</div>
+					<div class="meta" data-i18n="product.4.meta">USB-C Rechargeable</div>
+				</div>
+
+				<div class="card">
+					<img src="https://via.placeholder.com/400x300" alt="product 5">
+					<div class="title" data-i18n="product.5.title">Kids Building Blocks Set</div>
+					<div class="price">$15.20</div>
+					<div class="meta" data-i18n="product.5.meta">Ages 3+</div>
+				</div>
+
+				<div class="card">
+					<img src="https://via.placeholder.com/400x300" alt="product 6">
+					<div class="title" data-i18n="product.6.title">Kitchen Knife Set - 6pcs</div>
+					<div class="price">$42.00</div>
+					<div class="meta" data-i18n="product.6.meta">Stainless steel</div>
+				</div>
+			</div>
+		</section>
+
+		<footer>
+			<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px">
+				<div style="max-width:600px">
+					<h3 style="margin:0 0 8px 0" data-i18n="brand">Aiyaya Shop</h3>
+					<div style="color:var(--muted)" data-i18n="footer.tagline">Fast shipping · Secure payments · 24/7 support</div>
+				</div>
+				<div style="color:var(--muted)" data-i18n="footer.copyright">© 2026 Aiyaya Shop</div>
+			</div>
+		</footer>
+	</main>
+
+	<script>
+		const API_URL = window.location.protocol === 'file:' ? 'http://localhost:3000/api' : `${window.location.origin}/api`;
+
+		function escapeHtml(value){
+			return String(value ?? '').replace(/[&<>"']/g, char => ({
+				'&':'&amp;',
+				'<':'&lt;',
+				'>':'&gt;',
+				'"':'&quot;',
+				"'":'&#39;'
+			}[char]));
+		}
+
+		async function loadRecommendedProducts(){
+			try{
+				const response = await fetch(API_URL + '/products');
+				if(!response.ok) return;
+				const products = await response.json();
+				if(!Array.isArray(products) || products.length === 0) return;
+				const grid = document.getElementById('recommended-grid');
+				grid.innerHTML = products.slice(0, 6).map(product => {
+					const image = product.image ? `${API_URL.replace('/api','')}${product.image}` : 'https://via.placeholder.com/400x300';
+					const price = Number(product.price || 0).toFixed(2);
+					return `
+						<div class="card">
+							<img src="${escapeHtml(image)}" alt="${escapeHtml(product.title || 'product')}">
+							<div class="title">${escapeHtml(product.title)}</div>
+							<div class="price">$${price}</div>
+							<div class="meta">${escapeHtml(product.description || product.category || '')}</div>
+						</div>
+					`;
+				}).join('');
+			}catch(err){
+				console.error('Error loading recommended products:', err);
+			}
+		}
+
+		loadRecommendedProducts();
+
+		// Simple carousel
+		(function(){
+			const carousel=document.getElementById('carousel');
+			const slides=carousel.querySelector('.slides');
+			const count=slides.children.length;let idx=0;const dotsContainer=document.getElementById('dots');
+			function buildDots(){for(let i=0;i<count;i++){const d=document.createElement('div');d.className='dot';d.dataset.i=i;d.addEventListener('click',()=>go(i));dotsContainer.appendChild(d)}highlight()}
+			function highlight(){Array.from(dotsContainer.children).forEach((d,i)=>d.style.background=(i===idx? 'var(--accent)':'rgba(255,255,255,0.6)'))}
+			function go(i){idx=i;slides.style.transform=`translateX(${-idx*100}%)`;highlight()}
+			function next(){idx=(idx+1)%count;go(idx)}
+			buildDots();let timer=setInterval(next,4000);
+			carousel.addEventListener('mouseenter',()=>clearInterval(timer));carousel.addEventListener('mouseleave',()=>timer=setInterval(next,4000));
+		})();
+
+		// i18n: English + Khmer
+		(function(){
+			const i18n={
+				en:{
+	                    'brand':'Aiyaya Shop',
+					'search.placeholder':'Search for products, brands, categories...',
+					'search.button':'Search',
+					'nav.signin':'Sign In','nav.cart':'Cart','nav.orders':'Orders',
+					'cat.clothing':'Clothing','cat.electronics':'Electronics','cat.home':'Home','cat.beauty':'Beauty','cat.toys':'Toys',
+					'sidebar.category.title':'Category','sidebar.category.trending':'Trending Product','sidebar.category.clothing':'Clothing & accessary','sidebar.category.makeup':'Make Up','sidebar.category.toys':'Toys & Blindbox',
+					'flash.title':'Flash Deals','deal.1.title':'50% Off','deal.1.meta':'Limited time','deal.2.title':'Buy 1 Get 1','deal.2.meta':'Selected items',
+					'section.recommend':'Recommended for you',
+					'product.1.title':'Wireless Headphones - Comfortable fit','product.1.meta':'Free shipping · 1.2k sold',
+					'product.2.title':'Classic Summer Dress','product.2.meta':'Top seller · Sizes S-XL',
+					'product.3.title':'Smart Watch Series 3','product.3.meta':'Heart rate monitor',
+					'product.4.title':'Portable Blender','product.4.meta':'USB-C Rechargeable',
+					'product.5.title':'Kids Building Blocks Set','product.5.meta':'Ages 3+',
+					'product.6.title':'Kitchen Knife Set - 6pcs','product.6.meta':'Stainless steel',
+					'footer.tagline':'Fast shipping · Secure payments · 24/7 support','footer.copyright':'© 2026 Aiyaya Shop'
+				},
+				km:{
+	                    'brand':'ហាង Aiyaya',
+					'search.placeholder':'ស្វែងរកផលិតផល ម៉ាក ប្រភេទ...',
+					'search.button':'ស្វែងរក',
+					'nav.signin':'ចូល','nav.cart':'រទេះ','nav.orders':'ការបញ្ជាទិញ',
+					'cat.clothing':'សម្លៀកបំពាក់','cat.electronics':'ឧបករណ៍អេឡិចត្រូនិក','cat.home':'ទ្រព្យសម្បត្តិបន្ទប់','cat.beauty':'គ្រឿងសម្ផស្ស','cat.toys':'គ្រឿងក្មេងលេង',
+					'sidebar.category.title':'ប្រភេទទំនិញ','sidebar.category.trending':'ផលិតផលកំពុងពេញនិយម','sidebar.category.clothing':'សម្លៀកបំពាក់ និងគ្រឿងបន្ថែម','sidebar.category.makeup':'គ្រឿងសម្អាង','sidebar.category.toys':'ប្រដាប់ក្មេងលេង និងប្រអប់អាថ៌កំបាំង',
+					'flash.title':'ការលក់បន្ទាន់','deal.1.title':'បញ្ចុះ 50%','deal.1.meta':'ពេលកំណត់','deal.2.title':'ទិញ 1 ផ្តល់ 1','deal.2.meta':'សម្រាប់ផលិតផលជ្រើសរើស',
+					'section.recommend':'ផ្ដល់អនុសាសន៍សម្រាប់អ្នក',
+					'product.1.title':'កាសឥតខ្សែរ - ស្ដុកផាសុខភាព','product.1.meta':'ដឹកជញ្ជូនឥតគិតថ្លៃ · បានលក់ 1.2k',
+					'product.2.title':'សម្លៀកបំពាក់រដូវក្ដៅ','product.2.meta':'លក់ដាច់ · ទំហំ S-XL',
+					'product.3.title':'នាឡិកាឆ្លាត Smart Watch 3','product.3.meta':'វាស់អัตรាការបេះដូង',
+					'product.4.title':'ម៉ាស៊ីនច្រកផ្លែអាចនាំយក','product.4.meta':'ចំណុច USB-C',
+					'product.5.title':'កញ្ចប់ប្លុកសំណង់កុមារ','product.5.meta':'អាយុ 3+','product.6.title':'សំណុំដៃកំចាត់ផ្ទះ - 6 ដុំ','product.6.meta':'ដែកអ៊ីណុក',
+					'footer.tagline':'ដឹកជញ្ជូនរហ័ស · ការទូទាត់សុវត្ថិភាព · សេវា 24/7','footer.copyright':'© 2026 ហាង Aiyaya'
+				}
+			};
+
+			function applyLang(lang){
+				document.documentElement.lang = (lang==='km')? 'km' : 'en';
+				document.querySelectorAll('[data-i18n]').forEach(el=>{
+					const key = el.getAttribute('data-i18n');
+					const txt = i18n[lang] && i18n[lang][key] ? i18n[lang][key] : '';
+					if(el.tagName.toLowerCase()==='input' || el.tagName.toLowerCase()==='textarea'){
+						const attr = el.getAttribute('data-i18n-attr');
+						if(attr) el.setAttribute(attr, txt);
+						else el.value = txt;
+					} else {
+						el.textContent = txt;
+					}
+				});
+				// placeholder special case for search input if not using data-i18n on input
+				const search = document.getElementById('search-input');
+				if(search){
+					const ph = i18n[lang] && i18n[lang]['search.placeholder'] ? i18n[lang]['search.placeholder'] : '';
+					search.setAttribute('placeholder', ph);
+				}
+				// update title
+				document.title = (lang==='km')? 'ហាង Aiyaya — ទំព័រដើម' : 'Aiyaya Shop — Home';
+				// update active button
+				document.querySelectorAll('.lang-switch button').forEach(b=>{
+					b.classList.toggle('active', b.getAttribute('data-lang')===lang);
+				});
+			}
+
+			// init
+			document.querySelectorAll('.lang-switch button').forEach(b=>b.addEventListener('click',()=>applyLang(b.getAttribute('data-lang'))));
+			applyLang('en');
+		})();
+	</script>
+</body>
+</html>
+
