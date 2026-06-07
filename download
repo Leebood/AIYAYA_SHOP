@@ -1,0 +1,5 @@
+node_modules/
+server/node_modules/
+.env
+*.log
+aiyaya-category-check.png

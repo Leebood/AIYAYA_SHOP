@@ -8,6 +8,10 @@ services:
     envVars:
       - key: DATA_DIR
         value: /data
+      - key: ADMIN_KEY
+        sync: false
+      - key: ADMIN_TOKEN
+        generateValue: true
     disks:
       - name: aiyaya-data
         mountPath: /data

@@ -164,6 +164,34 @@
 			display: grid;
 			gap: 16px;
 		}
+		.slides-list {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 16px;
+		}
+		.slide-item {
+			border: 1px solid #e6e6e6;
+			border-radius: 8px;
+			padding: 16px;
+			background: #fff;
+		}
+		.slide-preview {
+			width: 100%;
+			aspect-ratio: 15 / 4;
+			object-fit: cover;
+			border-radius: 6px;
+			background: var(--bg);
+			margin-bottom: 12px;
+		}
+		.slide-item h3 {
+			font-size: 16px;
+			margin-bottom: 12px;
+		}
+		.slide-help {
+			color: var(--muted);
+			font-size: 13px;
+			margin-bottom: 16px;
+		}
 		.product-item {
 			border: 1px solid #e6e6e6;
 			border-radius: 8px;
@@ -226,6 +254,7 @@
 
 		@media (max-width: 768px) {
 			.form-row { grid-template-columns: 1fr; }
+			.slides-list { grid-template-columns: 1fr; }
 			.product-item { flex-direction: column; }
 			.product-img { width: 100%; height: auto; }
 		}
@@ -256,6 +285,14 @@
 		</div>
 
 		<div class="admin-container">
+			<!-- Slideshow Section -->
+			<div class="section">
+				<h2 data-i18n="admin.slides_title">Homepage Slideshow Images</h2>
+				<p class="slide-help" data-i18n="admin.slides_help">Recommended image size: 1200 × 320 px, or 2400 × 640 px for sharper display.</p>
+				<div class="message" id="slideMessage"></div>
+				<div id="slidesList" class="slides-list"></div>
+			</div>
+
 			<!-- Add Product Section -->
 			<div class="section">
 				<h2 data-i18n="admin.add_product">Add New Product</h2>
@@ -305,8 +342,13 @@
 	</div>
 
 	<script>
-		const ADMIN_KEY = 'ADMINaiyaya888';
 		const API_URL = window.location.protocol === 'file:' ? 'http://localhost:3000/api' : `${window.location.origin}/api`;
+		let adminToken = localStorage.getItem('aiyayaAdminToken') || '';
+		const DEFAULT_SLIDES = [
+			{ id: '1', image: '/sss.jpg' },
+			{ id: '2', image: '/已生成图像 1 (7).png' },
+			{ id: '3', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1400&q=60' }
+		];
 
 		// i18n translations
 		const translations = {
@@ -324,7 +366,12 @@
 				'admin.description_label': 'Description',
 				'admin.add_btn': 'Add Product',
 				'admin.products_list': 'Products List',
-				'admin.no_products': 'No products yet.'
+				'admin.no_products': 'No products yet.',
+				'admin.slides_title': 'Homepage Slideshow Images',
+				'admin.slides_help': 'Recommended image size: 1200 × 320 px, or 2400 × 640 px for sharper display.',
+				'admin.slide_image_label': 'Upload New Image',
+				'admin.slide_url_label': 'Or Image URL',
+				'admin.slide_update_btn': 'Update Slide'
 			},
 			km: {
 				'admin.title': 'អ្នកគ្រប់គ្រង Aiyaya',
@@ -340,7 +387,12 @@
 				'admin.description_label': 'ការពិពណ៌នា',
 				'admin.add_btn': 'បន្ថែម',
 				'admin.products_list': 'បញ្ជីផលិតផល',
-				'admin.no_products': 'មិនមាននូវផលិតផល។'
+				'admin.no_products': 'មិនមាននូវផលិតផល។',
+				'admin.slides_title': 'រូបភាពស្លាយទំព័រដើម',
+				'admin.slides_help': 'ទំហំរូបភាពណែនាំ៖ 1200 × 320 px ឬ 2400 × 640 px ដើម្បីឲ្យច្បាស់ជាង។',
+				'admin.slide_image_label': 'ផ្ទុករូបភាពថ្មី',
+				'admin.slide_url_label': 'ឬ URL រូបភាព',
+				'admin.slide_update_btn': 'កែប្រែស្លាយ'
 			}
 		};
 
@@ -357,15 +409,25 @@
 			});
 		}
 
-		function handleLogin(event) {
+		async function handleLogin(event) {
 			event.preventDefault();
 			const key = document.getElementById('adminKey').value;
-			if (key === ADMIN_KEY) {
+			try {
+				const response = await fetch(API_URL + '/admin/login', {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({ key })
+				});
+				if (!response.ok) throw new Error('Invalid admin key');
+				const data = await response.json();
+				adminToken = data.token;
+				localStorage.setItem('aiyayaAdminToken', adminToken);
 				document.getElementById('loginScreen').style.display = 'none';
 				document.getElementById('dashboard').style.display = 'block';
 				applyLang(currentLang);
+				loadSlides();
 				loadProducts();
-			} else {
+			} catch (err) {
 				const err = document.getElementById('loginError');
 				err.classList.add('show');
 				err.textContent = currentLang === 'km' ? 'សោលុប្ផ្ដើមមិនត្រឹមត្រូវ' : 'Invalid admin key';
@@ -378,6 +440,8 @@
 			document.getElementById('loginScreen').style.display = 'flex';
 			document.getElementById('adminKey').value = '';
 			document.getElementById('loginError').classList.remove('show');
+			adminToken = '';
+			localStorage.removeItem('aiyayaAdminToken');
 		}
 
 		async function handleAddProduct(event) {
@@ -398,6 +462,7 @@
 			try {
 				const response = await fetch(API_URL + '/products', {
 					method: 'POST',
+					headers: { Authorization: `Bearer ${adminToken}` },
 					body: formData
 				});
 				if (response.ok) {
@@ -417,6 +482,81 @@
 				msg.classList.remove('success');
 				msg.classList.add('error');
 				msg.textContent = currentLang === 'km' ? 'កំហុសក្នុងការបន្ថែមផលិតផល' : 'Error adding product';
+				msg.style.display = 'block';
+			}
+		}
+
+		function mediaUrl(image) {
+			if (!image) return '';
+			if (image.startsWith('http://') || image.startsWith('https://')) return image;
+			return `${API_URL.replace('/api', '')}${image}`;
+		}
+
+		function renderSlides(slides) {
+			const list = document.getElementById('slidesList');
+			list.innerHTML = slides.map(slide => `
+				<form class="slide-item" onsubmit="handleUpdateSlide(event, '${slide.id}')">
+					<h3>Slide ${slide.id}</h3>
+					<img src="${mediaUrl(slide.image)}" alt="Slide ${slide.id}" class="slide-preview">
+					<div class="form-group">
+						<label data-i18n="admin.slide_image_label">${translations[currentLang]['admin.slide_image_label']}</label>
+						<input type="file" id="slideImage${slide.id}" accept="image/*">
+					</div>
+					<div class="form-group">
+						<label data-i18n="admin.slide_url_label">${translations[currentLang]['admin.slide_url_label']}</label>
+						<input type="text" id="slideUrl${slide.id}" value="${slide.image || ''}" placeholder="https://example.com/image.jpg">
+					</div>
+					<button type="submit" class="submit-btn" data-i18n="admin.slide_update_btn">${translations[currentLang]['admin.slide_update_btn']}</button>
+				</form>
+			`).join('');
+			applyLang(currentLang);
+		}
+
+		async function loadSlides() {
+			renderSlides(DEFAULT_SLIDES);
+			try {
+				const response = await fetch(API_URL + '/slides');
+				if (!response.ok) throw new Error('Failed to load slides');
+				const slides = await response.json();
+				if (Array.isArray(slides) && slides.length) renderSlides(slides);
+			} catch (err) {
+				console.error('Error loading slides:', err);
+				const msg = document.getElementById('slideMessage');
+				msg.classList.remove('success');
+				msg.classList.add('error');
+				msg.textContent = currentLang === 'km' ? 'មិនអាចភ្ជាប់ទៅ backend សម្រាប់ស្លាយបាន។ សូមបើក server ឬ restart server។' : 'Could not connect to the slideshow backend. Start or restart the server, then refresh.';
+				msg.style.display = 'block';
+			}
+		}
+
+		async function handleUpdateSlide(event, id) {
+			event.preventDefault();
+			const imageFile = document.getElementById(`slideImage${id}`).files[0];
+			const imageUrl = document.getElementById(`slideUrl${id}`).value.trim();
+			const formData = new FormData();
+			if (imageFile) formData.append('image', imageFile);
+			else formData.append('image', imageUrl);
+
+			try {
+				const response = await fetch(API_URL + `/slides/${id}`, {
+					method: 'PUT',
+					headers: { Authorization: `Bearer ${adminToken}` },
+					body: formData
+				});
+				if (!response.ok) throw new Error('Failed to update slide');
+
+				const msg = document.getElementById('slideMessage');
+				msg.classList.remove('error');
+				msg.classList.add('success');
+				msg.textContent = currentLang === 'km' ? 'បានកែប្រែស្លាយដោយសម្រេច' : 'Slide updated successfully!';
+				msg.style.display = 'block';
+				setTimeout(() => msg.style.display = 'none', 3000);
+				loadSlides();
+			} catch (err) {
+				const msg = document.getElementById('slideMessage');
+				msg.classList.remove('success');
+				msg.classList.add('error');
+				msg.textContent = currentLang === 'km' ? 'កំហុសក្នុងការកែប្រែស្លាយ' : 'Error updating slide';
 				msg.style.display = 'block';
 			}
 		}

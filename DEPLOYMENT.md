@@ -1,6 +1,6 @@
 # Aiyaya Shop Deployment
 
-This project is now prepared to deploy as one Node.js web service.
+This project is prepared to deploy as one real Node.js web service.
 
 ## What the server does
 
@@ -9,6 +9,7 @@ This project is now prepared to deploy as one Node.js web service.
 - Serves product APIs at `/api/products`
 - Serves uploaded images at `/uploads/...`
 - Uses `DATA_DIR=/data` on Render so product data and uploads can persist
+- Protects admin changes with server-side `ADMIN_KEY` and `ADMIN_TOKEN`
 
 ## Publish With Render
 
@@ -17,7 +18,8 @@ This project is now prepared to deploy as one Node.js web service.
 3. Go to Render and choose **New +** > **Blueprint**.
 4. Connect your GitHub repository.
 5. Render should detect `render.yaml`.
-6. Deploy the service.
+6. When Render asks for environment variables, set `ADMIN_KEY` to your private admin password.
+7. Deploy the service.
 
 The included `render.yaml` uses a `starter` web service because Render only supports persistent disks on paid web services. The disk is needed if you want uploaded products and images to survive restarts/redeploys.
 
@@ -40,10 +42,16 @@ Then open:
 
 ## Current Admin Login
 
-The current admin key is inside `admin.html`:
+Set the admin key in Render as an environment variable:
 
-```js
-ADMINaiyaya888
+```txt
+ADMIN_KEY=your-private-password
 ```
 
-For real production security, move admin login protection into the backend before sharing the admin page publicly.
+Do not put the real admin password in GitHub.
+
+## Custom Domain
+
+After Render deploys, open your service in Render and go to **Settings > Custom Domains**.
+
+Add your domain, then update your domain DNS provider with the records Render gives you.

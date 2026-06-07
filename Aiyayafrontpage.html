@@ -55,13 +55,21 @@
 		.deals{display:flex;gap:12px;margin:14px 0}
 		.deal{flex:1;background:linear-gradient(90deg,#fff7f0,#fff);padding:16px;border-radius:8px;display:flex;align-items:center;gap:12px}
 
-		footer{margin-top:28px;padding:24px 0;background:#fff;border-top:1px solid #eee}
+		.site-footer{margin-top:28px;background:#050505;color:#fff;padding:34px 0 26px}
+		.footer-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:28px}
+		.footer-brand{font-size:22px;font-weight:800;color:#fff;margin:0 0 10px}
+		.footer-text{color:#b8b8b8;line-height:1.6;margin:0;font-size:14px}
+		.footer-col h3{font-size:15px;margin:0 0 12px;color:#fff}
+		.footer-col a,.footer-col span{display:block;color:#9c9c9c;text-decoration:none;font-size:14px;line-height:1.9}
+		.footer-col a:hover{color:#fff}
+		.footer-bottom{margin-top:26px;padding-top:18px;border-top:1px solid #202020;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#aaa;font-size:13px}
 
 		@media(max-width:640px){
 			.header{flex-direction:column;align-items:flex-start}
 			.slides .slide{height:180px}
 			.categories{overflow:auto}
 			.category{flex:0 0 100px}
+			.footer-grid{grid-template-columns:1fr}
 		}
 		@media(max-width:1500px){
 			.category-sidebar{position:static;width:auto;margin:18px 0}
@@ -83,7 +91,8 @@
 			<div class="nav">
 				<div data-i18n="nav.signin">Sign In</div>
 				<div data-i18n="nav.cart">Cart</div>
-				<div data-i18n="nav.orders">Orders</div>			<a href="admin.html" style="color:var(--accent);text-decoration:none;font-weight:600;font-size:14px;">Admin</a>				<div class="lang-switch" aria-label="Language switch">
+				<div data-i18n="nav.orders">Orders</div>
+				<div class="lang-switch" aria-label="Language switch">
 					<button data-lang="en" class="active">EN</button>
 					<button data-lang="km">ខ្មែរ</button>
 				</div>
@@ -95,9 +104,9 @@
 		<section class="hero">
 			<div class="carousel" id="carousel">
 				<div class="slides">
-					<div class="slide" style="background-image:url('sss.jpg')"></div>
-					<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=1400&q=60')"></div>
-					<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1400&q=60')"></div>
+					<div class="slide" data-default-image="sss.jpg" style="background-image:url('sss.jpg')"></div>
+					<div class="slide" data-default-image="已生成图像 1 (7).png" style="background-image:url('已生成图像 1 (7).png')"></div>
+					<div class="slide" data-default-image="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1400&q=60" style="background-image:url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1400&q=60')"></div>
 				</div>
 				<div class="dots" id="dots"></div>
 			</div>
@@ -176,16 +185,43 @@
 			</div>
 		</section>
 
-		<footer>
-			<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px">
-				<div style="max-width:600px">
-					<h3 style="margin:0 0 8px 0" data-i18n="brand">Aiyaya Shop</h3>
-					<div style="color:var(--muted)" data-i18n="footer.tagline">Fast shipping · Secure payments · 24/7 support</div>
-				</div>
-				<div style="color:var(--muted)" data-i18n="footer.copyright">© 2026 Aiyaya Shop</div>
-			</div>
-		</footer>
 	</main>
+
+	<footer class="site-footer">
+		<div class="container">
+			<div class="footer-grid">
+				<div class="footer-col">
+					<h2 class="footer-brand" data-i18n="brand">Aiyaya Shop</h2>
+					<p class="footer-text" data-i18n="footer.about">Cambodia retail and wholesale shop for trendy Yiwu boutique goods, fashion, beauty, toys, blind boxes, accessories, and daily-use products.</p>
+				</div>
+				<div class="footer-col">
+					<h3 data-i18n="footer.shop.title">Shop</h3>
+					<a href="#" data-i18n="footer.shop.trending">Trending Product</a>
+					<a href="#" data-i18n="footer.shop.clothing">Clothing & accessary</a>
+					<a href="#" data-i18n="footer.shop.makeup">Make Up</a>
+					<a href="#" data-i18n="footer.shop.toys">Toys & Blindbox</a>
+				</div>
+				<div class="footer-col">
+					<h3 data-i18n="footer.service.title">Service</h3>
+					<span data-i18n="footer.service.shipping">Fast shipping</span>
+					<span data-i18n="footer.service.payment">Secure payments</span>
+					<span data-i18n="footer.service.wholesale">Wholesale support</span>
+					<span data-i18n="footer.service.orders">Order help</span>
+				</div>
+				<div class="footer-col">
+					<h3 data-i18n="footer.company.title">Company</h3>
+					<span data-i18n="footer.company.about">About us</span>
+					<a href="admin.html" data-i18n="footer.company.admin">Admin Login</a>
+					<span data-i18n="footer.company.location">Cambodia</span>
+					<span data-i18n="footer.company.focus">Retail & wholesale boutique goods</span>
+				</div>
+			</div>
+			<div class="footer-bottom">
+				<span data-i18n="footer.tagline">Fast shipping · Secure payments · 24/7 support</span>
+				<span data-i18n="footer.copyright">© 2026 Aiyaya Shop</span>
+			</div>
+		</div>
+	</footer>
 
 	<script>
 		const API_URL = window.location.protocol === 'file:' ? 'http://localhost:3000/api' : `${window.location.origin}/api`;
@@ -198,6 +234,30 @@
 				'"':'&quot;',
 				"'":'&#39;'
 			}[char]));
+		}
+
+		function mediaUrl(image){
+			if(!image) return '';
+			if(image.startsWith('http://') || image.startsWith('https://')) return image;
+			if(window.location.protocol === 'file:') return `${API_URL.replace('/api','')}${image}`;
+			return image;
+		}
+
+		async function loadSlideshowImages(){
+			try{
+				const response = await fetch(API_URL + '/slides');
+				if(!response.ok) return;
+				const savedSlides = await response.json();
+				if(!Array.isArray(savedSlides) || savedSlides.length === 0) return;
+
+				const slides = document.querySelector('#carousel .slides');
+				slides.innerHTML = savedSlides.map(slide => {
+					const image = mediaUrl(slide.image);
+					return `<div class="slide" style="background-image:url('${escapeHtml(image)}')"></div>`;
+				}).join('');
+			}catch(err){
+				console.error('Error loading slideshow images:', err);
+			}
 		}
 
 		async function loadRecommendedProducts(){
@@ -227,17 +287,20 @@
 		loadRecommendedProducts();
 
 		// Simple carousel
-		(function(){
+		function initCarousel(){
 			const carousel=document.getElementById('carousel');
 			const slides=carousel.querySelector('.slides');
 			const count=slides.children.length;let idx=0;const dotsContainer=document.getElementById('dots');
+			dotsContainer.innerHTML='';
 			function buildDots(){for(let i=0;i<count;i++){const d=document.createElement('div');d.className='dot';d.dataset.i=i;d.addEventListener('click',()=>go(i));dotsContainer.appendChild(d)}highlight()}
 			function highlight(){Array.from(dotsContainer.children).forEach((d,i)=>d.style.background=(i===idx? 'var(--accent)':'rgba(255,255,255,0.6)'))}
 			function go(i){idx=i;slides.style.transform=`translateX(${-idx*100}%)`;highlight()}
 			function next(){idx=(idx+1)%count;go(idx)}
 			buildDots();let timer=setInterval(next,4000);
 			carousel.addEventListener('mouseenter',()=>clearInterval(timer));carousel.addEventListener('mouseleave',()=>timer=setInterval(next,4000));
-		})();
+		}
+
+		loadSlideshowImages().finally(initCarousel);
 
 		// i18n: English + Khmer
 		(function(){
@@ -257,6 +320,10 @@
 					'product.4.title':'Portable Blender','product.4.meta':'USB-C Rechargeable',
 					'product.5.title':'Kids Building Blocks Set','product.5.meta':'Ages 3+',
 					'product.6.title':'Kitchen Knife Set - 6pcs','product.6.meta':'Stainless steel',
+					'footer.about':'Cambodia retail and wholesale shop for trendy Yiwu boutique goods, fashion, beauty, toys, blind boxes, accessories, and daily-use products.',
+					'footer.shop.title':'Shop','footer.shop.trending':'Trending Product','footer.shop.clothing':'Clothing & accessary','footer.shop.makeup':'Make Up','footer.shop.toys':'Toys & Blindbox',
+					'footer.service.title':'Service','footer.service.shipping':'Fast shipping','footer.service.payment':'Secure payments','footer.service.wholesale':'Wholesale support','footer.service.orders':'Order help',
+					'footer.company.title':'Company','footer.company.about':'About us','footer.company.admin':'Admin Login','footer.company.location':'Cambodia','footer.company.focus':'Retail & wholesale boutique goods',
 					'footer.tagline':'Fast shipping · Secure payments · 24/7 support','footer.copyright':'© 2026 Aiyaya Shop'
 				},
 				km:{
@@ -273,6 +340,10 @@
 					'product.3.title':'នាឡិកាឆ្លាត Smart Watch 3','product.3.meta':'វាស់អัตรាការបេះដូង',
 					'product.4.title':'ម៉ាស៊ីនច្រកផ្លែអាចនាំយក','product.4.meta':'ចំណុច USB-C',
 					'product.5.title':'កញ្ចប់ប្លុកសំណង់កុមារ','product.5.meta':'អាយុ 3+','product.6.title':'សំណុំដៃកំចាត់ផ្ទះ - 6 ដុំ','product.6.meta':'ដែកអ៊ីណុក',
+					'footer.about':'ហាងលក់រាយ និងបោះដុំនៅកម្ពុជា សម្រាប់ទំនិញ精品ពីយីវូ ទំនិញពេញនិយម សម្លៀកបំពាក់ គ្រឿងសម្អាង ប្រដាប់ក្មេងលេង ប្រអប់អាថ៌កំបាំង គ្រឿងបន្ថែម និងទំនិញប្រើប្រាស់ប្រចាំថ្ងៃ។',
+					'footer.shop.title':'ហាង','footer.shop.trending':'ផលិតផលកំពុងពេញនិយម','footer.shop.clothing':'សម្លៀកបំពាក់ និងគ្រឿងបន្ថែម','footer.shop.makeup':'គ្រឿងសម្អាង','footer.shop.toys':'ប្រដាប់ក្មេងលេង និងប្រអប់អាថ៌កំបាំង',
+					'footer.service.title':'សេវាកម្ម','footer.service.shipping':'ដឹកជញ្ជូនរហ័ស','footer.service.payment':'ការទូទាត់សុវត្ថិភាព','footer.service.wholesale':'គាំទ្រការបោះដុំ','footer.service.orders':'ជំនួយការកម្មង់',
+					'footer.company.title':'ក្រុមហ៊ុន','footer.company.about':'អំពីយើង','footer.company.admin':'ចូលគ្រប់គ្រង','footer.company.location':'កម្ពុជា','footer.company.focus':'លក់រាយ និងបោះដុំទំនិញ精品',
 					'footer.tagline':'ដឹកជញ្ជូនរហ័ស · ការទូទាត់សុវត្ថិភាព · សេវា 24/7','footer.copyright':'© 2026 ហាង Aiyaya'
 				}
 			};
