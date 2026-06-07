@@ -12,7 +12,7 @@ services:
         sync: false
       - key: ADMIN_TOKEN
         generateValue: true
-    disks:
-      - name: aiyaya-data
-        mountPath: /data
-        sizeGB: 1
+    disk:
+      name: aiyaya-data
+      mountPath: /data
+      sizeGB: 1
